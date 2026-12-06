@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+→<!DOCTYPE html>
   <html lang="es-BO">
   <head>
   <meta charset="UTF-8">
@@ -12,21 +12,24 @@
     <meta property="og:site_name" content="VictorFrame">
     <meta property="og:url" content="https://victorframe.com/">
     <meta property="og:title" content="VictorFrame — Fotógrafo de retrato, familia y eventos en Santa Cruz de la Sierra">
-    <meta property="og:description" content="Retratos de estudio, sesiones familiares y cobertura de eventos en Santa Cruz de la Sierra, Bolivia. El trabajo personal del fotógrafo Víctor.">
-    <meta property="og:image" content="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_face/VFR_9601">
+    <meta property="og:description" content="Fotógrafo en Santa Cruz de la Sierra, Bolivia. Retratos de estudio, sesiones familiares, embarazo y cobertura de eventos.">
+    <meta property="og:image" content="https://victorframe.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logo de VictorFrame">
     <meta property="og:locale" content="es_BO">
     
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="VictorFrame — Fotógrafo de retrato, familia y eventos en Santa Cruz de la Sierra">
-    <meta name="twitter:description" content="Retratos de estudio, sesiones familiares y cobertura de eventos en Santa Cruz de la Sierra, Bolivia.">
-    <meta name="twitter:image" content="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_1200,h_630,c_fill,g_face/VFR_9601">
+    <meta name="twitter:description" content="Fotógrafo en Santa Cruz de la Sierra, Bolivia. Retratos de estudio, sesiones familiares, embarazo y cobertura de eventos.">
+    <meta name="twitter:image" content="https://victorframe.com/og-image.png">
     
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": ["LocalBusiness", "PhotographyBusiness"],
         "name": "VictorFrame",
-        "image": "https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_1200/VFR_9601",
+        "image": "https://victorframe.com/og-image.png",
         "url": "https://victorframe.com/",
         "telephone": "+59171015521",
         "description": "Fotógrafo de retrato de estudio, sesiones familiares y cobertura de eventos en Santa Cruz de la Sierra, Bolivia.",
@@ -327,6 +330,27 @@
             border-radius:8px;
             display:block;
       }
+      .portfolio-grid img{cursor:zoom-in;}
+      .pf-group{margin:0 0 clamp(40px,6vw,72px);}
+      .pf-title{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:700;margin:0 0 clamp(10px,1.5vw,16px);}
+      .portfolio-grid img{cursor:zoom-in;}
+      .pf-more{display:block;margin:clamp(16px,2.5vw,24px) auto 0;font:inherit;font-size:.95rem;padding:12px 28px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s;}
+      .pf-more:hover{background:var(--ink);color:#fff;}
+      .pf-all{position:fixed;inset:0;z-index:900;background:var(--paper,#faf7f2);overflow-y:auto;display:none;padding:0 clamp(16px,4vw,48px) 48px;}
+      .pf-all.open{display:block;}
+      .pf-all-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:18px 0;background:var(--paper,#faf7f2);z-index:1;}
+      .pf-all-head h3{margin:0;font-size:1.2rem;font-weight:700;}
+      .pf-x{background:none;border:0;font-size:2rem;line-height:1;cursor:pointer;color:inherit;padding:4px 10px;}
+      .pf-all .portfolio-grid{max-width:1200px;margin:0 auto;}
+      .pf-viewer{position:fixed;inset:0;z-index:1000;background:rgba(10,9,8,.96);display:none;touch-action:pan-y;}
+      .pf-viewer.open{display:block;}
+      .pf-viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease;border-radius:0;aspect-ratio:auto;padding:clamp(0px,4vw,56px);box-sizing:border-box;pointer-events:none;}
+      .pf-viewer img.on{opacity:1;}
+      .pf-viewer .pf-x{position:absolute;top:12px;right:16px;color:#fff;z-index:3;font-size:2.4rem;}
+      .pf-nav{position:absolute;top:0;bottom:0;width:18%;min-width:56px;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;opacity:.6;z-index:2;}
+      .pf-nav:hover{opacity:1;}
+      .pf-prev{left:0;}.pf-next{right:0;}
+      .pf-count{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;opacity:.7;font-size:.85rem;z-index:2;}
       @media (max-width:780px){
             .portfolio-grid{grid-template-columns:repeat(2,1fr);}
       }
@@ -470,9 +494,27 @@
     .about-photo{max-width:320px; margin:0 auto;} .hero-actions .pill{width:100%;} footer{justify-content:center; text-align:center;}
           .hero-photo-slot{display:none;}
   }
+
+  /* ---- seasonal banner ---- */
+  .season-banner{
+        display:flex; align-items:center; justify-content:center; gap:10px;
+    flex-wrap:wrap; text-align:center;
+    background:var(--ink); color:var(--paper);
+    padding:12px clamp(20px,4vw,60px);
+    font-size:0.9rem;
+  }
+  .season-banner a{
+        color:var(--paper);
+    font-weight:600;
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+  .season-banner a:hover{color:var(--accent-pale);}
     </style>
   </head>
     <body>
+
+      <a class="season-banner" href="navidad/index.html">🎄 Sesiones de Navidad ya disponibles — reserva tu fecha de diciembre →</a>
 
       <nav>
         <span class="logo"><img src="vf-mark.png" alt="" class="logo-mark">VictorFrame</span>
@@ -487,11 +529,12 @@
       <header class="hero">
         <div class="wrap">
           <span class="hero-kicker">Fotógrafo en Santa Cruz de la Sierra — <em>retrato · familia · eventos</em></span>
-    <h1 class="display hero-title">Fotografía <span class="hero-photo-slot"><img src="01.jpg" alt="Víctor, fotógrafo de VictorFrame"></span> que se siente<br>como el momento.</h1>
+    <h1 class="display hero-title">Fotografía que se siente<br>como el momento.</h1>
           <p class="hero-location">Soy Víctor. Este es mi trabajo fuera de las bodas — sesiones de estudio, retratos de familia y cobertura de eventos, con la misma exigencia técnica de siempre.</p>
           <div class="hero-actions">
             <a class="pill pill-solid" href="#trabajo">Busco un retrato, sesión familiar o evento</a>
       <a class="pill pill-outline" href="https://camoteweddings.com/" target="_blank" rel="noopener">Busco fotógrafo de bodas →</a>
+            <a class="pill pill-outline" href="/history/">Fotografía para proyectos misioneros →</a>
     </div>
         <div class="hero-photo-main"><img src="IMG_1264.jpg" alt="Víctor, fotógrafo en Santa Cruz de la Sierra"></div>
         </div>
@@ -499,9 +542,9 @@
 
       <section class="statement">
         <div class="wrap">
-          <span class="statement-num">01 — Forma de trabajar</span>
+          <span class="statement-num"></span>
     <div>
-      <p>No busco la pose perfecta. Busco el segundo antes o después de ella, cuando la persona deja de posar y simplemente está.</p>
+      <p>Busco el segundo antes y después de la pose, cuando ya no están posando. Ahí es cuando la persona está más relajada, más presente, cuando simplemente está.</p>
       <p>Dirección clara, pocas indicaciones, mucha atención — sea un retrato de estudio, una sesión familiar o la cobertura completa de un evento.</p>
     </div>
   </div>
@@ -520,36 +563,6 @@
         <p>Luz controlada, fondos limpios y dirección para quien nunca ha posado frente a cámara. Ideal para marca personal o retrato individual.</p>
       </div>
                   <div class="work-thumb"><img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_220,h_220,c_fill,g_face/VFR_9601" alt="Retrato de estudio VictorFrame"></div>
-                        <div class="studio-carousel">
-                                      <div class="studio-track">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9643" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9663" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9651" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9567" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9633" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9582" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9601" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9618" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9510" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9556" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9468" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9463" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9483" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9643" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9663" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9651" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9567" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9633" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9582" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9601" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9618" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9510" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9556" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9468" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9463" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                                      <img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_260/VFR_9483" alt="Retrato de estudio, embarazo" onclick="document.getElementById('lightbox-img').src=this.src.replace('h_260','h_1400');document.getElementById('lightbox').classList.add('active')">
-                                      </div>
-                        </div>
           </div>
 
           <div class="work-row">
@@ -558,7 +571,7 @@
               <h3>Sesión familiar</h3>
         <p>En casa, al aire libre o en un lugar con significado. Un archivo de fotos que en diez años siga contando la verdad de ese momento.</p>
             </div>
-          <div class="work-thumb"><img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_220,h_220,c_fill,g_faces/VFR_2546" alt="Sesión familiar VictorFrame"></div>
+          <div class="work-thumb"><img src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_220,h_220,c_fill,g_faces/VFR_0224" alt="Sesión familiar VictorFrame"></div>
           </div>
 
           <div class="work-row">
@@ -577,17 +590,18 @@
                             <div class="work-head">
                                         <h2 class="display" style="font-weight:700;">Portafolio</h2>
                             </div>
-                            <div class="portfolio-grid">
-                                        <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_faces/VFR_2528" alt="Retrato en exteriores, sesión de pareja">
-                                        <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_faces/VFR_2502" alt="Sesión familiar en jardín">
-                                        <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_face/VFR_3062" alt="Retrato en exteriores">
-                                        <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_faces/VFR_2361" alt="Sesión familiar al aire libre">
-                                        <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_faces/VFR_3122" alt="Retrato de pareja en la naturaleza">
-                                        <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_faces/VFR_2462" alt="Sesión familiar en exteriores">
-                                        <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_face/VFR_2164" alt="Retrato en jardín botánico">
-                                        <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_faces/VFR_2904" alt="Sesión familiar al atardecer">
-                                        <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_face/VFR_2249" alt="Retrato en exteriores VictorFrame">
-                            </div>
+                                    <div class="portfolio-grid" id="pf-preview">
+            <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_auto/VFR_2249" data-full="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_1600/VFR_2249" alt="Portafolio VictorFrame">
+            <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_auto/VFR_2236" data-full="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_1600/VFR_2236" alt="Portafolio VictorFrame">
+            <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_auto/VFR_2569" data-full="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_1600/VFR_2569" alt="Portafolio VictorFrame">
+            <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_auto/VFR_2528" data-full="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_1600/VFR_2528" alt="Portafolio VictorFrame">
+            <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_auto/VFR_3062" data-full="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_1600/VFR_3062" alt="Portafolio VictorFrame">
+            <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_auto/VFR_3122" data-full="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_1600/VFR_3122" alt="Portafolio VictorFrame">
+            <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_auto/VFR_9643" data-full="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_1600/VFR_9643" alt="Portafolio VictorFrame">
+            <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_auto/VFR_9663" data-full="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_1600/VFR_9663" alt="Portafolio VictorFrame">
+            <img loading="lazy" src="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,w_500,h_500,c_fill,g_auto/VFR_9651" data-full="https://res.cloudinary.com/o3aqr8em/image/upload/f_auto,q_auto,h_1600/VFR_9651" alt="Portafolio VictorFrame">
+          </div>
+          <button type="button" class="pf-more">Ver completo</button>
                   </div>
           </section>
 
@@ -689,6 +703,46 @@
           <img id="lightbox-img" src="" alt="Foto ampliada">
       </div>
 
-  </body>
+  <div class="pf-all" id="pf-all" aria-hidden="true"><div class="pf-all-head"><h3>Portafolio</h3><button type="button" class="pf-x" aria-label="Cerrar">&times;</button></div><div class="portfolio-grid" id="pf-all-grid"></div></div>
+<div class="pf-viewer" id="pf-viewer" role="dialog" aria-modal="true"><img alt=""><img alt=""><button type="button" class="pf-x" aria-label="Cerrar">&times;</button><button type="button" class="pf-nav pf-prev" aria-label="Anterior">&#8249;</button><button type="button" class="pf-nav pf-next" aria-label="Siguiente">&#8250;</button><div class="pf-count"></div></div>
+<script>
+(function(){
+  var B="https://res.cloudinary.com/o3aqr8em/image/upload/";
+  var ALL=["VFR_2249", "VFR_2236", "VFR_2569", "VFR_2502", "VFR_2361", "VFR_2162", "VFR_2268", "VFR_2318", "VFR_2330", "VFR_2281", "VFR_2528", "VFR_3062", "VFR_3122", "VFR_2462", "VFR_2904", "VFR_0224", "VFR_0221", "VFR_0251", "VFR_9643", "VFR_9663", "VFR_9651", "VFR_9567", "VFR_9633", "VFR_9582", "VFR_9601", "VFR_9618", "VFR_9510", "VFR_9556", "VFR_9463", "VFR_9468", "VFR_9483"];
+  var all=document.getElementById('pf-all'),grid=document.getElementById('pf-all-grid'),v=document.getElementById('pf-viewer');
+  var layers=v.querySelectorAll('img'),count=v.querySelector('.pf-count');
+  var idx=0,cur=0;
+  function full(i){return B+'f_auto,q_auto,h_1600/'+i;}
+  function show(n){
+    idx=(n+ALL.length)%ALL.length;
+    var nxt=layers[1-cur];nxt.src=full(ALL[idx]);
+    nxt.classList.add('on');layers[cur].classList.remove('on');cur=1-cur;
+    count.textContent=(idx+1)+' / '+ALL.length;
+    new Image().src=full(ALL[(idx+1)%ALL.length]);
+  }
+  function openViewer(n){layers[0].classList.remove('on');layers[1].classList.remove('on');cur=1;v.classList.add('open');show(n);}
+  function closeViewer(){v.classList.remove('open');layers[0].classList.remove('on');layers[1].classList.remove('on');}
+  function closeAll(){all.classList.remove('open');document.body.style.overflow='';}
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.matches('.portfolio-grid img')){var f=t.dataset.full;openViewer(Math.max(ALL.findIndex(function(i){return f.slice(-i.length)===i;}),0));}
+    else if(t.matches('.pf-more')){
+      grid.innerHTML=ALL.map(function(i){return '<img loading="lazy" src="'+B+'f_auto,q_auto,w_500,h_500,c_fill,g_auto/'+i+'" data-full="'+full(i)+'" alt="Portafolio VictorFrame">';}).join('');
+      all.classList.add('open');all.scrollTop=0;document.body.style.overflow='hidden';}
+    else if(t.closest('#pf-all')&&t.matches('.pf-x'))closeAll();
+    else if(t.closest('#pf-viewer')){if(t.matches('.pf-x'))closeViewer();else if(t.matches('.pf-prev'))show(idx-1);else if(t.matches('.pf-next'))show(idx+1);}
+  });
+  document.addEventListener('keydown',function(e){
+    if(!v.classList.contains('open')){if(e.key==='Escape'&&all.classList.contains('open'))closeAll();return;}
+    if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='ArrowLeft')show(idx-1);
+    else if(e.key===' '||e.key==='Escape'){e.preventDefault();closeViewer();}
+  });
+  var x0=null;
+  v.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
+  v.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)show(idx+(d<0?1:-1));});
+})();
+</script>
+</body>
   </html>
   
