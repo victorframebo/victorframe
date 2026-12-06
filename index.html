@@ -355,55 +355,6 @@
             .portfolio-grid{grid-template-columns:repeat(2,1fr);}
       }
 
-  /* ---- 15añeras ---- */
-  .quince{padding:0 0 clamp(60px,8vw,100px);}
-  .quince-intro{max-width:54ch; color:var(--ink-soft); line-height:1.6; margin:0 0 clamp(30px,4vw,48px);}
-  .quince-grid{
-    display:grid;
-    grid-template-columns:1.2fr 0.8fr;
-    gap:clamp(16px,2.5vw,28px);
-    align-items:stretch;
-  }
-  .q-card{
-    border:1.5px solid var(--ink);
-    border-radius:18px;
-    padding:clamp(26px,4vw,44px);
-    background:var(--paper);
-  }
-  .q-card.alt{background:var(--paper-alt); border-color:var(--line);}
-  .q-label{display:block; font-size:0.88rem; color:var(--accent); font-weight:600; margin-bottom:10px;}
-  .q-card h3{
-    font-family:"Archivo", sans-serif; font-weight:700;
-    font-size:clamp(1.4rem,2.6vw,2rem); letter-spacing:-0.01em; margin:0;
-  }
-  .q-price{
-    font-family:"Archivo", sans-serif; font-weight:900;
-    font-size:clamp(2.4rem,5vw,3.6rem); line-height:1; margin:18px 0 6px;
-  }
-  .q-price small{font-size:0.4em; font-weight:700; margin-left:4px;}
-  .q-note{font-size:0.88rem; color:var(--ink-soft); margin:0;}
-  .q-list{list-style:none; margin:22px 0 0; padding:0;}
-  .q-list li{
-    padding:12px 0 12px 26px; border-top:1px solid var(--line);
-    position:relative; line-height:1.5; font-size:0.98rem;
-  }
-  .q-list li::before{
-    content:""; position:absolute; left:0; top:20px;
-    width:10px; height:10px; border-radius:50%; background:var(--accent);
-  }
-  .q-card p.q-text{margin:14px 0 0; color:var(--ink-soft); line-height:1.6; font-size:0.98rem;}
-  .q-card .pill{margin-top:22px;}
-  .q-extras{margin-top:clamp(16px,2.5vw,28px);}
-  .q-extra-row{
-    display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;
-  }
-  .q-extra-row .q-price{margin:0;}
-  .q-extra-row p{margin:8px 0 0; color:var(--ink-soft); max-width:46ch; line-height:1.6;}
-  @media (max-width:780px){
-    .quince-grid{grid-template-columns:1fr;}
-    .q-card .pill{width:100%;}
-  }
-
   /* ---- about ---- */
   .about{
         background:var(--ink);
@@ -520,7 +471,7 @@
         <span class="logo"><img src="vf-mark.png" alt="" class="logo-mark">VictorFrame</span>
         <div class="nav-links">
           <a href="#trabajo">Trabajo</a>    <a href="#portafolio">Portafolio</a>
-          <a href="#quince">15añeras</a>
+          <a href="15aneras/">15añeras</a>
           <a href="#sobre-mi">Sobre mí</a>
         </div>
         <a class="pill pill-solid" href="#contacto">Escríbeme</a>
@@ -604,51 +555,6 @@
           <button type="button" class="pf-more">Ver completo</button>
                   </div>
           </section>
-
-      <section class="quince" id="quince">
-        <div class="wrap">
-          <div class="work-head">
-            <h2 class="display" style="font-weight:700;">Sesiones 15añeras</h2>
-          </div>
-          <p class="quince-intro">Una sesión pensada para la 15añera: tú eliges el lugar, yo me encargo de dirigirte para que te veas y te sientas increíble.</p>
-
-          <div class="quince-grid">
-            <div class="q-card">
-              <span class="q-label">Sesión en exteriores</span>
-              <h3>Sesión 15añera</h3>
-              <div class="q-price">600<small>Bs</small></div>
-              <p class="q-note">Duración de la sesión: 2 horas</p>
-              <ul class="q-list">
-                <li>15 fotos editadas y retocadas</li>
-                <li>Todas las fotos de la sesión</li>
-                <li>2 horas de sesión</li>
-                <li>La ubicación la elige la 15añera</li>
-                <li>Si la sesión es fuera de la ciudad, el transporte tiene un costo extra</li>
-              </ul>
-              <a class="pill pill-solid" href="https://wa.me/59171015521?text=Hola%20V%C3%ADctor%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20sesi%C3%B3n%2015a%C3%B1era" target="_blank" rel="noopener">Reservar mi sesión</a>
-            </div>
-
-            <div class="q-card alt">
-              <span class="q-label">Para guardar el recuerdo</span>
-              <h3>Fotolibro personalizado</h3>
-              <p class="q-text">Un fotolibro diseñado a tu medida con tus mejores fotos de la sesión. El precio depende del tamaño y el número de páginas.</p>
-              <div class="q-price" style="font-size:clamp(1.4rem,2.4vw,1.8rem);">Consultar precios</div>
-              <a class="pill pill-outline" href="https://wa.me/59171015521?text=Hola%20V%C3%ADctor%2C%20quiero%20consultar%20el%20precio%20del%20fotolibro%20para%20mi%20sesi%C3%B3n%2015a%C3%B1era" target="_blank" rel="noopener">Consultar por WhatsApp</a>
-            </div>
-          </div>
-
-          <div class="q-card q-extras">
-            <span class="q-label">Extra opcional</span>
-            <div class="q-extra-row">
-              <div>
-                <h3>Fotos impresas 13x18 en caja de madera personalizada</h3>
-                <p>Tus fotos impresas en tamaño 13x18, presentadas en una caja de madera personalizada.</p>
-              </div>
-              <div class="q-price">250<small>Bs</small></div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section class="about" id="sobre-mi">
         <div class="wrap">
