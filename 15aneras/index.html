@@ -100,7 +100,7 @@
   .block.alt{background:var(--blush);}
   .block-head{margin-bottom:clamp(36px,5vw,64px); text-align:center;}
   .block-head h2{font-size:clamp(2.2rem,5vw,4rem); line-height:1; max-width:16ch; margin:0 auto;}
-  .block-head::after{content:"✦"; display:block; margin-top:22px; color:var(--gold); font-size:0.9rem;}
+  .block-head::after{content:""; display:block; width:48px; height:1px; margin:26px auto 0; background:var(--gold);}
 
   /* gallery */
   .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(12px,2.4vw,32px); align-items:end;}
@@ -156,6 +156,43 @@
   .final p{margin:26px auto 0; max-width:46ch; color:#d9c3bf; font-size:1.05rem; line-height:1.7; position:relative;}
   .final .pill-solid{background:var(--blush); color:var(--wine); margin-top:36px; position:relative;}
   .final .pill-solid:hover{background:var(--ivory);}
+
+
+  /* full-bleed photo band */
+  .band{background:var(--ivory); padding:0;}
+  .band .photo-slot{border-radius:0; aspect-ratio:21/8; background:linear-gradient(90deg, var(--blush) 0%, var(--blush-deep) 100%);}
+  .band .photo-slot::after{display:none;}
+
+  /* gallery lightbox */
+  .gallery img{width:100%; height:100%; object-fit:cover; border-radius:999px 999px 6px 6px; display:block; cursor:zoom-in;}
+  .lb{position:fixed; inset:0; background:rgba(36,21,23,0.94); display:none; align-items:center; justify-content:center; z-index:999; padding:24px; cursor:zoom-out;}
+  .lb.on{display:flex;}
+  .lb img{max-width:92vw; max-height:92vh; object-fit:contain;}
+
+  /* inquiry form */
+  .inquiry{max-width:640px; margin:40px auto 0; text-align:left; display:grid; gap:16px; position:relative;}
+  .inquiry label{display:block; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:#d9c3bf; margin-bottom:6px;}
+  .inquiry input, .inquiry select, .inquiry textarea{width:100%; font:inherit; font-size:1rem; color:var(--ivory); background:transparent; border:0; border-bottom:1px solid rgba(176,138,87,0.7); padding:10px 2px; border-radius:0;}
+  .inquiry select option{color:var(--ink);}
+  .inquiry textarea{resize:vertical; min-height:72px;}
+  .inquiry input::placeholder, .inquiry textarea::placeholder{color:rgba(217,195,191,0.55);}
+  .inquiry input:focus, .inquiry select:focus, .inquiry textarea:focus{outline:none; border-bottom-color:var(--blush);}
+  .inquiry .row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .inquiry button.pill{border:0; cursor:pointer; margin-top:12px; justify-self:center; font-family:inherit;}
+  .final .alt-link{display:block; margin-top:22px; font-size:0.9rem; color:#d9c3bf; position:relative;}
+  .final .alt-link a{color:var(--blush);}
+
+  /* sticky mobile bar */
+  .sticky{display:none;}
+  @media (max-width:780px){
+    .sticky{display:flex; position:fixed; left:0; right:0; bottom:0; z-index:50; align-items:center; justify-content:space-between; gap:12px; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); background:var(--ivory); border-top:1px solid var(--line); transition:transform .3s ease;}
+    .sticky.hide{transform:translateY(110%);}
+    .sticky span{font-family:"Cormorant Garamond", serif; font-size:1.25rem; line-height:1.1; color:var(--wine);}
+    .sticky span b{font-weight:600;}
+    .sticky .pill{padding:12px 20px;}
+    body{padding-bottom:72px;}
+    .inquiry .row{grid-template-columns:1fr;}
+  }
 
   footer{padding:30px clamp(20px,4vw,60px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:0.82rem; letter-spacing:0.06em; color:var(--soft); background:var(--ivory); border-top:1px solid var(--line);}
   footer a{text-decoration:none; color:var(--soft);}
@@ -215,6 +252,9 @@
     <div class="photo-slot" aria-hidden="true"></div>
   </div>
 </header>
+
+<!-- Foto a todo el ancho: reemplazar por <img> -->
+<div class="band" aria-hidden="true"><div class="photo-slot"></div></div>
 
 <section class="strip" aria-label="Resumen">
   <div class="wrap">
@@ -333,8 +373,25 @@
 <section class="final" id="reservar">
   <div class="wrap">
     <h2>Hagamos <em>tu</em> sesión.</h2>
-    <p>Escríbeme por WhatsApp con la fecha que tienes en mente y el lugar que te gustaría. Respondo personalmente en menos de 24 horas.</p>
-    <a class="pill pill-solid" href="https://wa.me/59171015521?text=Hola%20V%C3%ADctor%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20sesi%C3%B3n%2015a%C3%B1era" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    <p>Cuéntame lo básico y te respondo personalmente por WhatsApp en menos de 24 horas.</p>
+    <form class="inquiry" id="inquiry">
+      <div class="row">
+        <div><label for="f-nombre">Nombre de la 15añera</label><input id="f-nombre" name="nombre" type="text" autocomplete="off" required></div>
+        <div><label for="f-fecha">Fecha que tienes en mente</label><input id="f-fecha" name="fecha" type="text" placeholder="Ej. 20 de marzo" autocomplete="off"></div>
+      </div>
+      <div class="row">
+        <div><label for="f-lugar">Lugar que te gustaría</label><input id="f-lugar" name="lugar" type="text" placeholder="Parque, jardín, campo…" autocomplete="off"></div>
+        <div><label for="f-zona">¿Dónde sería?</label>
+          <select id="f-zona" name="zona">
+            <option value="en la ciudad">En la ciudad</option>
+            <option value="fuera de la ciudad">Fuera de la ciudad</option>
+            <option value="aún no lo sé">Aún no lo sé</option>
+          </select></div>
+      </div>
+      <div><label for="f-notas">Algo más que quieras contarme</label><textarea id="f-notas" name="notas" placeholder="Estilo, colores, ideas…"></textarea></div>
+      <button class="pill pill-solid" type="submit">Enviar por WhatsApp</button>
+    </form>
+    <span class="alt-link">¿Prefieres escribir directo? <a href="https://wa.me/59171015521?text=Hola%20V%C3%ADctor%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20sesi%C3%B3n%2015a%C3%B1era" target="_blank" rel="noopener">Abrir WhatsApp</a></span>
   </div>
 </section>
 
@@ -347,6 +404,34 @@
   </div>
 </footer>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<div class="sticky" id="sticky"><span><b>Sesión 15añera</b> · 600 Bs</span><a class="pill pill-solid" href="#reservar">Reservar</a></div>
+<div class="lb" id="lb"><img alt=""></div>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+(function(){
+  var f=document.getElementById('inquiry');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var t='Hola Víctor, quiero reservar una sesión 15añera.\n';
+    t+='Nombre: '+v('f-nombre')+'\n';
+    if(v('f-fecha')) t+='Fecha: '+v('f-fecha')+'\n';
+    if(v('f-lugar')) t+='Lugar: '+v('f-lugar')+'\n';
+    t+='Sería '+v('f-zona')+'.\n';
+    if(v('f-notas')) t+='Notas: '+v('f-notas');
+    window.open('https://wa.me/59171015521?text='+encodeURIComponent(t),'_blank','noopener');
+  });
+  var sticky=document.getElementById('sticky'), target=document.getElementById('reservar');
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){sticky.classList.toggle('hide',en[0].isIntersecting);},{threshold:0.15}).observe(target);
+  }
+  var lb=document.getElementById('lb'), lbi=lb.querySelector('img');
+  document.querySelectorAll('.gallery img').forEach(function(im){
+    im.addEventListener('click',function(){lbi.src=im.currentSrc||im.src;lb.classList.add('on');});
+  });
+  lb.addEventListener('click',function(){lb.classList.remove('on');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('on');});
+})();
+</script>
 </body>
 </html>
